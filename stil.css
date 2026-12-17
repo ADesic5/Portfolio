@@ -1,0 +1,556 @@
+
+/* ---------- 1. Osnova ---------- */
+
+/* Zvjezdica pogađa SVE elemente.
+   border-box: padding i rub ulaze u zadatu širinu,
+   pa width: 300px zaista znači 300px na ekranu. */
+* {
+  box-sizing: border-box;
+}
+
+/* :root je korijenski element (html).
+   Ovdje su SVE boje sajta, kao varijable.
+   U ostatku fajla boja se uzima samo preko var(--ime).
+   Cijelu paletu sajta mijenjam samo ovdje, ostatak fajla se ne dira.
+   HSL: ton, zasićenje, svjetlina.
+   Ton 150 je zelena, ton 48 je žuta; za tamniju ili svjetliju nijansu
+   mijenjam samo zadnji broj (svjetlinu). */
+:root {
+  --boja-glavna: hsl(150, 45%, 24%);          /* tamnozelena: naslovi, uvod, podnožje */
+  --boja-glavna-hover: hsl(150, 45%, 34%);    /* malo svjetlija zelena, za hover */
+  --boja-akcent: hsl(48, 95%, 55%);           /* žuta: aktivni link, oznake, linije */
+  --boja-akcent-svijetla: hsl(48, 100%, 92%); /* blijedožuta: pozadina bočne kolone */
+  --boja-fokus: hsl(25, 90%, 50%);            /* narandžasta: okvir fokusa, vidi se na svemu */
+  --boja-pozadina: hsl(90, 30%, 97%);         /* skoro bijela, sa malo zelene */
+  --boja-svijetla: hsl(140, 35%, 92%);        /* svijetlozelena: redovi tabele, hover u meniju */
+  --boja-bijela: hsl(0, 0%, 100%);            /* bijela */
+  --boja-tekst: hsl(150, 20%, 14%);           /* skoro crna, za običan tekst */
+  --boja-siva: hsl(150, 8%, 38%);             /* siva, za sporedan tekst */
+  --boja-rub: hsl(140, 20%, 85%);             /* svijetlosiva, za rubove */
+  --boja-sjena: hsla(150, 45%, 24%, 0.15);    /* providna zelena, za sjenu kartice */
+}
+
+/* Tipografija se zadaje jednom, na body.
+   Svi elementi unutar body je naslijede (pismo, veličina, boja, visina reda). */
+body {
+  margin: 0;                             /* browser podrazumijevano dodaje marginu, brišemo je */
+  font-family: system-ui, sans-serif;    /* pismo sistema; ako ga nema, bilo koje bezserifno */
+  font-size: 1rem;                       /* rem = veličina slova dokumenta (obično 16px) */
+  line-height: 1.6;                      /* visina reda: 1,6 puta veličina slova */
+  color: var(--boja-tekst);
+  background: var(--boja-pozadina);
+}
+
+/* Slika nikad nije šira od svog okvira,
+   a visina se računa sama, pa se slika ne izobliči. */
+img {
+  max-width: 100%;
+  height: auto;
+}
+/* Okvir stranice (grid) */
+
+/* Body je mreža od tri reda: zaglavlje, sadržaj, podnožje.
+   auto = visoko koliko treba, 1fr = uzmi sav preostali prostor.
+   min-height: 100vh = stranica je visoka bar koliko prozor,
+   pa podnožje ostaje na dnu i kada je sadržaja malo. */
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 2rem;
+  color: var(--boja-glavna);
+  margin: 0 0 0.25rem;      /* gore 0, lijevo i desno 0, dolje 0.25rem */
+}
+
+h2 {
+  font-size: 1.5rem;
+  color: var(--boja-glavna);
+}
+
+.podnaslov {
+  font-size: 1.1rem;
+  color: var(--boja-siva);
+  margin-top: 0;
+}
+/* Linkovi, fokus i dugme */
+
+a {
+  color: var(--boja-glavna);
+}
+
+/* hover: dok je miš iznad linka */
+a:hover {
+  color: var(--boja-glavna-hover);
+  text-decoration: none;
+}
+
+/* focus: dok je element izabran tastaturom (tipka Tab).
+   Fokus se nikad ne uklanja, jer onaj ko koristi tastaturu
+   samo po tom okviru zna gdje se nalazi.
+   Zarez grupiše: isto pravilo vrijedi za sve nabrojane selektore. */
+a:focus,
+input:focus,
+select:focus,
+textarea:focus,
+button:focus,
+summary:focus {
+  outline: 3px solid var(--boja-fokus);
+  outline-offset: 2px;      /* okvir malo odmaknut od elementa, radi bolje preglednosti */
+}
+
+/* Dugme za slanje forme i link sa klasom dugme izgledaju isto.
+   Link je inline, pa mu inline-block dozvoljava visinu (44px za prst). */
+button,
+.dugme {
+  display: inline-block;
+  min-height: 44px;
+  padding: 0.6rem 1.5rem;
+  font: inherit;              /* dugme inače ne nasljeđuje pismo */
+  font-weight: bold;
+  color: var(--boja-bijela);
+  background: var(--boja-glavna);
+  text-decoration: none;      /* link bez podvlake */
+  border: none;
+  border-radius: 0.4rem;
+  cursor: pointer;            /* strelica miša postane ruka */
+}
+
+button:hover,
+.dugme:hover {
+  color: var(--boja-glavna);
+  background: var(--boja-akcent);
+}
+
+/* Zaglavlje i navigacija-flexbox */
+
+/* Zaglavlje je sada bijelo, sa žutom linijom ispod.
+   Traka je složena flexboxom: logo lijevo, meni desno.
+   flex-wrap: ako nema mjesta (na telefonu), meni pređe u novi red. */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;               /* poravnanje po visini */
+  justify-content: space-between;    /* logo skroz lijevo, meni skroz desno */
+  gap: 0.5rem 1rem;                  /* razmak: 0.5rem između redova, 1rem između stavki */
+  padding: 0.75rem 5%;               /* širina u procentima, ne u pikselima */
+  background: var(--boja-bijela);
+  border-bottom: 0.3rem solid var(--boja-akcent);
+}
+
+.logo {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--boja-glavna);
+}
+
+/* Lista u meniju: bez tačkica i bez podrazumijevanih razmaka,
+   a stavke u jednom redu (flex), koji se prelama kad nema mjesta. */
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Razmak između nav i a znači: link bilo gdje unutar nav.
+   inline-block pretvara link u "dugme" koje prima min-height.
+   44px je najmanja visina mete za prst. */
+nav a {
+  display: inline-block;
+  min-height: 44px;
+  padding: 0.6rem 0.9rem;
+  color: var(--boja-glavna);
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 0.4rem;
+}
+
+nav a:hover {
+  color: var(--boja-glavna);
+  background: var(--boja-svijetla);
+}
+
+/* Aktivna stranica: link koji ima klasu aktivna (žuta pozadina).
+   Tako se u meniju vidi na kojoj se stranici nalazimo. */
+nav a.aktivna {
+  background: var(--boja-akcent);
+}
+/*  6. Glavni sadržaj */
+
+/* Širina u procentima, a najveća širina u pikselima.
+   margin: 0 auto centrira main vodoravno. */
+main {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 0;
+  min-width: 0;   /* bez ovoga široka tabela može raširiti mrežu i pomjerati stranicu postrance */
+}
+
+/* Znak veće: samo section koji je neposredno dijete elementa main.
+   Svaka takva sekcija dobija razmak od onoga iznad. */
+main > section {
+  margin-top: 2rem;
+}
+
+
+/* 7. Početna: uvod i dvije kolone*/
+
+/* Uvod: zelena kutija sa žutom linijom s lijeve strane */
+.uvod {
+  padding: 2rem 1.5rem;
+  background: var(--boja-glavna);
+  border-left: 0.6rem solid var(--boja-akcent);
+  border-radius: 0.75rem;
+}
+
+/* Naslov i podnaslov unutar uvoda dobijaju svijetle boje,
+   jer je pozadina tamna. Ovo pravilo je jače od samog h1, pa ga nadjačava. */
+.uvod h1 {
+  color: var(--boja-bijela);
+}
+
+.uvod .podnaslov {
+  margin-bottom: 0;
+  color: var(--boja-akcent-svijetla);
+}
+
+/* Dvije kolone su grid. Na telefonu je to jedna kolona
+   (sekcija "O meni" iznad, "Ukratko" ispod), a na širem
+   ekranu (pogledaj kraj fajla) postanu dvije kolone. */
+.dvije-kolone {
+  display: grid;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+/* Bočna kolona: blijedožuta, sa žutom linijom na vrhu */
+.ukratko {
+  padding: 0.5rem 1.25rem 1.25rem;
+  background: var(--boja-akcent-svijetla);
+  border-top: 0.4rem solid var(--boja-akcent);
+  border-radius: 0.75rem;
+}
+
+/* dt je pojam, dd je opis  */
+.ukratko dt {
+  font-weight: bold;
+  color: var(--boja-glavna);
+}
+
+.ukratko dd {
+  margin: 0 0 0.75rem;   /* browser uvlači dd sa lijeve strane, kod mene se to briše */
+}
+
+/* 8. Tabela */
+
+/* Omotač-ako tabela ne stane na uski ekran,
+   pomjera se samo ona, unutar svog okvira, a ne cijela stranica. */
+.tabela-omotac {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;   /* susjedni rubovi ćelija se spoje u jednu liniju */
+  background: var(--boja-bijela);
+}
+
+caption {
+  text-align: left;
+  font-weight: bold;
+  padding-bottom: 0.5rem;
+}
+
+th,
+td {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--boja-rub);
+  text-align: left;
+}
+
+/* Samo th unutar thead-zaglavlje kolona je zeleno */
+thead th {
+  background: var(--boja-glavna);
+  color: var(--boja-bijela);
+}
+
+/* Selektor po redoslijedu: svaki drugi (parni) red tijela tabele,
+   bez ijedne dodatne klase u HTML-u. */
+tbody tr:nth-child(even) {
+  background: var(--boja-svijetla);
+}
+
+/* meter: traka koja pokazuje nivo vještine */
+meter {
+  width: 5rem;
+  vertical-align: middle;   /* traka u sredini reda, u ravni sa tekstom */
+}
+
+
+/* 9. Galerija (grid koji se sam prelama) */
+.galerija {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  /* repeat(auto-fit, minmax(15rem, 1fr)) znači:
+   napravi kolona koliko god stane, svaka najmanje 15rem,
+   a višak prostora podijeli među njima. */
+  gap: 1.5rem;
+}
+
+/* position: relative ne pomjera karticu,
+   nego je čini tačkom od koje se mjeri oznaka */
+.kartica {
+  position: relative;
+  background: var(--boja-bijela);
+  border: 1px solid var(--boja-rub);
+  border-top: 0.4rem solid var(--boja-glavna);    /* deblja zelena linija na vrhu kartice */
+  border-radius: 0.75rem;
+  padding: 1rem;
+  transition: transform 0.2s, box-shadow 0.2s;  
+}
+
+/* Kartica se malo podigne i dobije sjenu kada je miš iznad nje */
+.kartica:hover {
+  transform: translateY(-0.3rem);                 /* pomjeri karticu malo nagore */
+  box-shadow: 0 0.5rem 1rem var(--boja-sjena);    /* sjena: dolje 0.5rem, zamućenje 1rem */
+}
+
+/* Dvije klase spojene bez razmaka: element koji ima i klasu kartica
+   i klasu istaknuta. Samo moj najdraži rad dobija žuti rub. */
+.kartica.istaknuta {
+  border: 3px solid var(--boja-akcent);
+}
+
+/* Slika unutar kartice (razmak = bilo gdje unutar) */
+.kartica img {
+  display: block;            /* uklanja mali prazan prostor ispod slike */
+  width: 100%;
+  border-radius: 0.5rem;
+}
+.kartica h2 {
+  font-size: 1.25rem;
+  margin: 0.75rem 0 0.25rem;
+}
+
+.kartica p {
+  margin: 0;
+  color: var(--boja-siva);
+}
+
+/* Oznaka u gornjem desnom uglu kartice.
+   absolute: izlazi iz toka i mjeri se od najbližeg pretka
+   koji ima position (a to je .kartica). */
+.oznaka {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: var(--boja-glavna);
+  background: var(--boja-akcent);
+  border-radius: 1rem;
+}
+/* 10. Blog */
+
+/* Objave su grid. Na telefonu jedna ispod druge,
+   a na širem ekranu tri jedna pored druge */
+.objave {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.objava {
+  background: var(--boja-bijela);
+  border: 1px solid var(--boja-rub);
+  border-top: 0.4rem solid var(--boja-akcent);   /* žuta linija na vrhu svake objave */
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+}
+
+.objava h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.datum {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--boja-siva);
+}
+
+
+/* 11. Forma */
+
+form {
+  max-width: 40rem;    /* forma ne bude preširoka na velikom ekranu */
+}
+
+fieldset {
+  border: 1px solid var(--boja-rub);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  margin: 0 0 1rem;
+  background: var(--boja-bijela);
+}
+
+legend {
+  font-weight: bold;
+  color: var(--boja-glavna);
+  padding: 0 0.5rem;
+}
+
+/* label je inline, pa ga display: block stavlja u svoj red, iznad polja */
+label {
+  display: block;
+  margin-top: 0.75rem;
+}
+
+/* Polja preko cijele širine forme i visoka bar 44px, da se lako pogode prstom.
+   font: inherit – polja inače ne nasljeđuju pismo, pa im to kažemo izričito. */
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem;
+  font: inherit;
+  color: var(--boja-tekst);
+  background: var(--boja-bijela);
+  border: 2px solid var(--boja-rub);
+  border-radius: 0.4rem;
+}
+
+/* hover na poljima: rub pozeleni kada je miš iznad */
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--boja-glavna);
+}
+
+/* Radio dugmad (u fieldsetu sa klasom izbor) ne trebaju biti preko cijele širine.
+   .izbor input je jači selektor od input (klasa + element je jače od samog elementa),
+   pa ovo pravilo nadjača ono iznad. */
+.izbor input {
+  width: auto;
+  min-height: auto;
+}
+
+/* Naziv radio dugmeta stoji u istom redu kao kružić */
+.izbor label {
+  display: inline-block;
+  margin: 0 1rem 0 0.25rem;
+}
+
+
+/*12. Mapa i česta pitanja*/
+
+/* iframe ima width="600" u HTML-u (za rezervaciju prostora),
+   a ovdje kažemo da prati širinu sadržaja, da ne viri na telefonu */
+iframe {
+  width: 100%;
+  border: 1px solid var(--boja-rub);
+  border-radius: 0.5rem;
+}
+
+details {
+  background: var(--boja-bijela);
+  border: 1px solid var(--boja-rub);
+  border-left: 0.3rem solid var(--boja-glavna);   /* zelena linija s lijeve strane */
+  border-radius: 0.5rem;
+  padding: 0 1rem;
+  margin-bottom: 0.5rem;
+}
+
+summary {
+  padding: 0.6rem 0;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+summary:hover {
+  color: var(--boja-glavna-hover);
+}
+
+
+/*13. Podnožje*/
+
+footer {
+  padding: 1.5rem 5%;
+  text-align: center;
+  color: var(--boja-svijetla);
+  background: var(--boja-glavna);
+  border-top: 0.3rem solid var(--boja-akcent);   /* žuta linija, kao ispod zaglavlja */
+}
+
+footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+footer a {
+  display: inline-block;
+  padding: 0.6rem 0.5rem;
+  color: var(--boja-bijela);
+}
+
+footer a:hover {
+  color: var(--boja-akcent);
+}
+
+footer p {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+}
+
+
+/* 14. Širi ekrani*/
+
+/* Mobile first: sve iznad je pisano za telefon.
+   Upiti ispod vrijede tek od zadate širine naviše. */
+
+/* Od 700px: */
+@media (min-width: 700px) {
+
+  /* 1. Zaglavlje se lijepi za vrh prozora dok se stranica pomjera.
+        Na telefonu to ne radimo, jer bi zaglavlje zauzelo pola ekrana. */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;     /* zaglavlje ostaje iznad kartica koje prolaze ispod njega */
+  }
+
+  /* 2. Veći glavni naslov, jer ima više mjesta */
+  h1 {
+    font-size: 2.75rem;
+  }
+}
+
+/* Od 900px: */
+@media (min-width: 900px) {
+
+  /* 1. Početna: "O meni" široka kolona (2 dijela), "Ukratko" uža (1 dio).
+        fr su dijelovi slobodnog prostora, a ne pikseli. */
+  .dvije-kolone {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;    /* bočna kolona visoka koliko joj treba, a ne koliko lijeva */
+  }
+
+  /* 2. Blog: tri objave jedna pored druge */
+  .objave {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

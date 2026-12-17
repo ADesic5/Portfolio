@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="bs">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Radovi – Amer Dešić</title>
+    <meta name="description" content="Galerija radova Amera Dešića: web stranice i poslovni projekti.">
+    <link rel="stylesheet" href="stil.css">
+  </head>
+  <body>
+
+    <!-- isto sam stavio kao na početnoj, samo je aktivna sada na linku Radovi -->
+    <header>
+      <p class="logo">Amer Dešić</p>
+      <nav>
+        <ul>
+          <li><a href="index.html">Početna</a></li>
+          <li><a href="radovi.html" class="aktivna" aria-current="page">Radovi</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Moji radovi</h1>
+      <p>Ovo su radovi koje sam napravio tokom studija, od projekta baze, preko prve web stranice
+        do nekih poslovnih ideja.</p>
+
+      <!-- galerija, u CSS-u je ovaj div mreža koja se sama prelama -->
+      <div class="galerija">
+
+        <!-- article: zaokružena cjelina koja ima smisla i kada se izdvoji -->
+        <!-- ova kartica ima dvije klase: kartica i istaknuta (moj najdraži rad) -->
+        <article class="kartica istaknuta">
+          <!-- oznaka u uglu kartice (pozicionirana u CSS-u) -->
+          <span class="oznaka">Web</span>
+          <!-- width i height su stvarne dimenzije slike, da browser unaprijed rezerviše prostor koji je potreban-->
+          <img src="slike/rent-a-car.svg" alt="Ilustracija: tamnozelena kartica sa natpisom AutoRent Sarajevo i crtežom automobila" width="600" height="400">
+          <h2>AutoRent Sarajevo</h2>
+          <p>Sajt agencije za iznajmljivanje automobila, vrlo pouzdana stranica na kojoj agencija pruža odlične usluge!</p>
+        </article>
+
+        <article class="kartica">
+          <span class="oznaka">Web</span>
+          <img src="slike/planine.svg" alt="Ilustracija: zelene planine i natpis Planine oko Sarajeva" width="600" height="400">
+          <h2>Planine oko Sarajeva</h2>
+          <p>Stranica sa savjetima koja mjesta posjetiti u blizini Sarajeva,
+            gdje također možete postaviti upite razne prirode!</p>
+        </article>
+
+        <article class="kartica">
+          <span class="oznaka">Web</span>
+          <img src="slike/azil.svg" alt="Ilustracija: narandžasta šapa i natpis Azil Šapica" width="600" height="400">
+          <h2>Azil Šapica</h2>
+          <p>Stranica za udomljavanje pasa, jer smo svjesni koliko je danas nezbrinutih pasa po ulicama grada.</p>
+        </article>
+
+        <article class="kartica">
+          <span class="oznaka">Web</span>
+          <img src="slike/sarajevo.svg" alt="Ilustracija: zelena pozadina sa žutom kulom i natpisom Zašto posjetiti Sarajevo" width="600" height="400">
+          <h2>Zašto posjetiti Sarajevo</h2>
+          <p>Turistička stranica složena Flexboxom i Gridom, sa karticama razloga i tabelom.</p>
+        </article>
+
+        <article class="kartica">
+          <span class="oznaka">Nekretnine</span>
+          <img src="slike/stanovi.svg" alt="Ilustracija: tri zelene zgrade i natpis Pregled cijena stanova" width="600" height="400">
+          <h2>Pregled cijena stanova</h2>
+          <p>Tabela u kojoj poredim cijenu kvadrata stanova u nekoliko sarajevskih općina.</p>
+        </article>
+
+        <article class="kartica">
+          <span class="oznaka">Prodaja</span>
+          <img src="slike/prodaja.svg" alt="Ilustracija: grafikon koji raste i natpis Plan prodaje" width="600" height="400">
+          <h2>Plan prodaje</h2>
+          <p>Jednostavan plan kako bi mala firma za mjesec dana povećala broj kupaca, kvalitet usluge kao i širinu ponude.</p>
+        </article>
+
+      </div>
+    </main>
+
+    <footer>
+      <ul>
+        <li><a href="index.html">Početna</a></li>
+        <li><a href="radovi.html">Radovi</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+      <p>&copy; 2026 Amer Dešić. Sve slike na sajtu su moje vlastite ilustracije.</p>
+    </footer>
+
+  </body>
+</html>

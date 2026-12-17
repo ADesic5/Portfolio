@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<!-- DOCTYPE kaže browseru da koristi današnja pravila prikaza -->
+<html lang="bs">
+  <!-- lang="bs": stranica je na bosanskom (bitno za čitač ekrana i pretraživače) -->
+  <head>
+    <!-- charset mora biti prvi, da naša slova (č, ć, š, ž, đ) ne "puknu" -->
+    <meta charset="UTF-8">
+    <!-- viewport: telefon crta stranicu na svojoj stvarnoj širini, a ne na 980px -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- title: ime kartice u browseru i naslov u rezultatima pretrage -->
+    <title>Amer Dešić – lični portfolio</title>
+    <!-- description: kratak opis koji pretraživač prikaže ispod naslova -->
+    <meta name="description" content="Portfolio Amera Dešića, studenta kompjuterskih nauka na PMF-u u Sarajevu.">
+    <!-- jedan eksterni CSS fajl za cijeli sajt -->
+    <link rel="stylesheet" href="stil.css">
+  </head>
+  <body>
+
+    <header>
+      <!-- logo je običan pasus, jer je h1 rezervisan za naslov same stranice -->
+      <p class="logo">Amer Dešić</p>
+      <!-- nav: skup linkova kroz sajt; meni je spisak, pa ide u listu ul -->
+      <nav>
+        <ul>
+          <!-- klasa "aktivna" i aria-current="page" označavaju stranicu na kojoj se nalazimo -->
+          <li><a href="index.html" class="aktivna" aria-current="page">Početna</a></li>
+          <li><a href="radovi.html">Radovi</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- ===== GLAVNI SADRŽAJ: samo jedan main po stranici ===== -->
+    <main>
+      <!--- UVOD: zelena traka na vrhu početne stranice, sa glavnim naslovom -->
+      <div class="uvod">
+        <!-- jedan h1 po stranici -->
+        <h1>Amer Dešić</h1>
+        <p class="podnaslov">Student kompjuterskih nauka · programiranje, nekretnine, prodaja i menadžment su primarno moji hobiji i zanimanja</p>
+      </div>
+
+      <!-- DVIJE KOLONE: na širem ekranu "O meni" lijevo, "Ukratko" desno;
+           na telefonu su jedno ispod drugog -->
+      <div class="dvije-kolone">
+
+      <!-- PREDSTAVLJANJE: ko sam, čime se bavim i šta tražim (najmanje tri pasusa) -->
+      <section>
+        <h2>O meni</h2>
+        <p>Zdravo, ja sam Amer Dešić i studiram kompjuterske nauke na Prirodno-matematičkom
+          fakultetu u Sarajevu. Ovim portfoliom sam odlučio da pokažem prikaz mene danas: šta sam do sada
+          naučio, šta sam napravio i put kojim želim ići u životu.</p>
+        <p>Na fakultetu učim programiranje, a na predmetu Web programiranje pravim svoje prve
+          web stranice u HTML-u i CSS-u. Pored studija zanimaju me nekretnine, prodaja i
+          menadžment, jer vjerujem da se najbolji poslovi prave kada se spoji više oblasti, naročito kada osjećam da ću se snaći u ulozi lidera.</p>
+        <p>Moj cilj je da postanem biznismen koji povezuje nekoliko poslova u jedan:
+          programiranje, nekretnine, prodaju i menadžment. Recimo, aplikacija koja pomaže
+          ljudima da lakše nađu i kupe stan spaja sve četiri oblasti.</p>
+        <p>Trenutno tražim što više projekata da radim i da vidim koliko sam spreman za sve to u ovom momentu.
+          Socijalno sam dovoljno društven, tako da uz pomoć iskusnijih ljudi vjerujem da bih se dobro snašao u tom poslu.</p>
+      </section>
+
+      <!-- aside: sadržaj sa strane, vezan za glavni ali nije dio njega -->
+      <aside class="ukratko">
+        <h2>Ukratko</h2>
+        <!-- lista pojmova -->
+        <dl>
+          <dt>Studij</dt>
+          <dd>Kompjuterske nauke, PMF Sarajevo</dd>
+          <dt>Grad</dt>
+          <dd>Sarajevo</dd>
+          <dt>Oblasti</dt>
+          <dd>Programiranje, nekretnine, prodaja i menadžment</dd>
+          <dt>Tražim</dt>
+          <dd>Praksu ili studentski posao</dd>
+        </dl>
+        <!-- link koji izgleda kao dugme -->
+        <a href="kontakt.html" class="dugme">Pošalji mi poruku</a>
+      </aside>
+
+      </div>
+      <!-- kraj dvije kolone -->
+
+      <!-- TABELA: vještine su zaista tabela (svaka vrijednost pripada redu i koloni) -->
+      <section>
+        <h2>Vještine</h2>
+        <!-- omotač dozvoljava da se tabela na uskom ekranu pomjera unutar sebe,
+             a da se cijela stranica ne pomjera postrance -->
+        <div class="tabela-omotac">
+          <table>
+            <!-- caption: naslov tabele, čitač ekrana ga pročita prvi -->
+            <caption>Moje vještine danas</caption>
+            <thead>
+              <tr>
+                <!-- scope="col": ovo zaglavlje opisuje kolonu -->
+                <th scope="col">Vještina</th>
+                <th scope="col">Oblast</th>
+                <th scope="col">Nivo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">HTML i CSS</th>
+                <td>Programiranje</td>
+                <!-- meter prikazuje vrijednost na skali (ovdje od 0 do 5) -->
+                <td><meter min="0" max="5" value="3">3 od 5</meter> 3 od 5</td>
+              </tr>
+              <tr>
+                <th scope="row">Python</th>
+                <td>Programiranje</td>
+                <td><meter min="0" max="5" value="4">4 od 5</meter> 4 od 5</td>
+              </tr>
+              <tr>
+                <th scope="row">JavaScript</th>
+                <td>Programiranje</td>
+                <td><meter min="0" max="5" value="2">2 od 5</meter> 2 od 5</td>
+              </tr>
+              <tr>
+                <th scope="row">Komunikacija sa kupcima</th>
+                <td>Prodaja</td>
+                <td><meter min="0" max="5" value="5">5 od 5</meter> 5 od 5</td>
+              </tr>
+              <tr>
+                <th scope="row">Tržište nekretnina</th>
+                <td>Nekretnine</td>
+                <td><meter min="0" max="5" value="3">3 od 5</meter> 3 od 5</td>
+              </tr>
+              <tr>
+                <th scope="row">Organizacija tima</th>
+                <td>Menadžment</td>
+                <td><meter min="0" max="5" value="4">4 od 5</meter> 4 od 5</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!--dno stranice -->
+    <footer>
+      <ul>
+        <li><a href="index.html">Početna</a></li>
+        <li><a href="radovi.html">Radovi</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+      <p>&copy; 2026 Amer Dešić. Sve slike na sajtu su moje ilustracije.</p>
+    </footer>
+
+  </body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="bs">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kontakt – Amer Dešić</title>
+    <meta name="description" content="Kontakt forma i lokacija: pošaljite poruku Ameru Dešiću.">
+    <link rel="stylesheet" href="stil.css">
+  </head>
+  <body>
+
+    <header>
+      <p class="logo">Amer Dešić</p>
+      <nav>
+        <ul>
+          <li><a href="index.html">Početna</a></li>
+          <li><a href="radovi.html">Radovi</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="kontakt.html" class="aktivna" aria-current="page">Kontakt</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Kontakt</h1>
+      <p>Imate posao, praksu ili ideju za saradnju? Pošaljite mi poruku.</p>
+
+      <!-- ===== KONTAKT FORMA ===== -->
+      <section>
+        <h2>Pošaljite poruku</h2>
+        <!-- forma nema action ni method: podaci nigdje stvarno ne odlaze,
+             a projekat to i ne traži -->
+        <form>
+
+          <!-- fieldset grupiše srodna polja, legend je naziv grupe -->
+          <fieldset>
+            <legend>Vaši podaci</legend>
+
+            <!-- for u labeli mora biti isto što i id polja; tada klik na naziv fokusira polje -->
+            <label for="ime">Ime i prezime</label>
+            <!-- required: browser ne pušta slanje dok polje nije popunjeno -->
+            <input type="text" id="ime" name="ime" required>
+
+            <!-- type="email": browser sam provjerava da li adresa ima ispravan oblik -->
+            <label for="email">E-pošta</label>
+            <input type="email" id="email" name="email" required>
+
+            <!-- select: padajuća lista; serveru bi se slalo ono iz value -->
+            <label for="tema">Tema poruke</label>
+            <select id="tema" name="tema">
+              <option value="posao">Ponuda za posao ili praksu</option>
+              <option value="saradnja">Saradnja na projektu</option>
+              <option value="nekretnine">Nekretnine</option>
+              <option value="ostalo">Ostalo</option>
+            </select>
+          </fieldset>
+
+          <!-- klasa izbor: u CSS-u radio dugmad i njihovi nazivi stoje u jednom redu -->
+          <fieldset class="izbor">
+            <legend>Kako da vam odgovorim?</legend>
+            <!-- radio dugmad sa ISTIM name čine jednu grupu: može se izabrati samo jedno -->
+            <input type="radio" id="odgovor-email" name="odgovor" value="email" checked>
+            <label for="odgovor-email">E-poštom</label>
+            <input type="radio" id="odgovor-telefon" name="odgovor" value="telefon">
+            <label for="odgovor-telefon">Telefonom</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Poruka</legend>
+            <label for="poruka">Vaša poruka</label>
+            <!-- textarea: unos teksta u više redova -->
+            <textarea id="poruka" name="poruka" rows="5" required></textarea>
+          </fieldset>
+
+          <!-- dugme nije polje za unos, pa nema label -->
+          <button type="submit">Pošalji poruku</button>
+        </form>
+      </section>
+
+      <!-- ===== UGRAĐENI SADRŽAJ: mapa ===== -->
+      <section>
+        <h2>Gdje me možete naći</h2>
+        <p>Najčešće sam na fakultetu, PMF u Sarajevu.</p>
+        <!-- iframe ubacuje tuđu stranicu (mapu) u našu; title je obavezan za čitač ekrana.
+             &amp; je zapis znaka & unutar adrese, kako validator ne bi prijavio grešku.
+             loading="lazy": mapa se učita tek kada korisnik dođe do nje -->
+        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=18.3880%2C43.8530%2C18.4040%2C43.8600&amp;layer=mapnik&amp;marker=43.8563%2C18.3960"
+                width="600" height="400"
+                title="Mapa sa lokacijom Prirodno-matematičkog fakulteta u Sarajevu"
+                loading="lazy"></iframe>
+      </section>
+      <section>
+        <h2>Česta pitanja</h2>
+        <!-- dio koji se otvara i zatvara klikom, bez JS.
+             summary je naslov koji se uvijek vidi, a ostatak se vidi tek kad se otvori -->
+        <details>
+          <summary>Da li radite honorarno?</summary>
+          <p>Da, uz fakultet mogu raditi nekoliko sati sedmično, najčešće popodne ili uz dogovor sa klijentima.</p>
+        </details>
+        <details>
+          <summary>Pravite li web stranice za male firme?</summary>
+          <p>Pravim jednostavne stranice u HTML-u i CSS-u, kao i ova ovdje gdje čitate ovo sada.</p>
+        </details>
+        <details>
+          <summary>Koliko brzo odgovarate na poruke?</summary>
+          <p>Obično u roku od dva sata.</p>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <ul>
+        <li><a href="index.html">Početna</a></li>
+        <li><a href="radovi.html">Radovi</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+      <p>&copy; 2026 Amer Dešić. Sve slike na sajtu su moje vlastite ilustracije.</p>
+    </footer>
+
+  </body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="bs">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Blog – Amer Dešić</title>
+    <meta name="description" content="Blog Amera Dešića o studiju, programiranju i biznisu.">
+    <link rel="stylesheet" href="stil.css">
+  </head>
+  <body>
+
+    <header>
+      <p class="logo">Amer Dešić</p>
+      <nav>
+        <ul>
+          <li><a href="index.html">Početna</a></li>
+          <li><a href="radovi.html">Radovi</a></li>
+          <li><a href="blog.html" class="aktivna" aria-current="page">Blog</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Blog</h1>
+      <p>Nekoliko kratkih osvrta na ono šta sam uradio do sada i šta mi je u planu što se tiče budućnosti.</p>
+
+      <!-- omotač objava: na širem ekranu objave stoje jedna pored druge, kao kartice -->
+      <div class="objave">
+
+      <!-- svaka objava je jedan article: naslov, datum i tekst -->
+      <article class="objava">
+        <h2>Prva stranica na internetu</h2>
+        <!-- time: datum koji i čovjek i računar mogu pročitati;
+             datetime je u obliku godina-mjesec-dan -->
+        <p class="datum"><time datetime="2026-12-10">10. decembar 2026.</time></p>
+        <p>Ove sedmice sam prvi put napravio stranicu i objavio je na javnoj adresi.
+          Lokalno je sve radilo, a na serveru su slike nestale, jer sam u
+          putanji pisao veliko slovo. Server razlikuje velika i mala slova, a Windows ne.</p>
+        <p>Od tada sva imena fajlova pišem malim slovima, bez razmaka i bez naših slova.</p>
+      </article>
+
+      <article class="objava">
+        <h2>Zašto spajam programiranje i nekretnine?</h2>
+        <p class="datum"><time datetime="2026-11-24">24. novembar 2026.</time></p>
+        <p>Kada sam tražio stan za iznajmljivanje, to je bio haos: oglasi su bili razbacani po desetak
+          stranica, bez slika i bez tačne cijene, a oni koji su imali cijenu bili su preskupi.
+          Tada sam shvatio koliko dobra aplikacija može pomoći i kupcu i prodavcu,
+          a naročito nama kao studentima koji su u potrazi za stanovima.</p>
+        <p>Kao programer znat ću napraviti aplikaciju koja radi kako treba, a kao neko ko poznaje
+          nekretnine i zna šta kupcu zaista treba, spojit ću znanja iz obje oblasti i biti
+          kompetentan na tržištu.</p>
+      </article>
+
+      <article class="objava">
+        <h2>Šta sam naučio u prvim sedmicama semestra</h2>
+        <p class="datum"><time datetime="2026-11-05">5. novembar 2026.</time></p>
+        <p>Najvažnija stvar koju sam naučio jeste da HTML govori šta je na stranici, a CSS
+          kako to izgleda. Kada se to dvoje odvoji, jedna izmjena u CSS fajlu mijenja izgled
+          cijelog sajta. Sve ostalo je, kako vidim i kroz ovaj projekat, stvar prakse.</p>
+        <p>Druga stvar je pristupačnost: stranicu moram moći proći samo tastaturom, a svaka
+          slika treba opis za one koji je ne vide.</p>
+      </article>
+
+      </div>
+      <!-- kraj omotača objava -->
+    </main>
+
+    <footer>
+      <ul>
+        <li><a href="index.html">Početna</a></li>
+        <li><a href="radovi.html">Radovi</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+      <p>&copy; 2026 Amer Dešić. Sve slike na sajtu su moje vlastite ilustracije.</p>
+    </footer>
+
+  </body>
+</html>
